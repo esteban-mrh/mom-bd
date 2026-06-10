@@ -1,0 +1,254 @@
+/* ============================================================================
+   RESET & BASE STYLES
+   ============================================================================ */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #efefef;
+  font-family: 'Lora', serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #5a4a42;
+}
+
+/* ============================================================================
+   PRINT SHEET
+   ============================================================================ */
+
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  margin: auto;
+  background-color: #fdf9f5;
+  padding: 30mm 25mm;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 10% 15%, rgba(212, 165, 116, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(180, 140, 100, 0.04) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+/* ============================================================================
+   HEADER & FOOTER SECTIONS
+   ============================================================================ */
+
+.sheet-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.header-flowers {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 2rem;
+}
+
+.header-flower {
+  animation: float 3s ease-in-out infinite;
+}
+
+.header-flower:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.header-flower:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.header-flower:nth-child(3) {
+  animation-delay: 1s;
+}
+
+.sheet-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sheet-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(212, 165, 116, 0.3);
+  padding-top: 1.5rem;
+}
+
+/* ============================================================================
+   TYPOGRAPHY
+   ============================================================================ */
+
+.sheet-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  text-align: center;
+  color: #8b5a3c;
+  letter-spacing: 2px;
+  margin-bottom: 0.2rem;
+}
+
+.sheet-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: #d4a574;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+}
+
+.greeting-divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d4a574, transparent);
+  margin: 1.5rem auto 1.5rem;
+}
+
+.opening {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: #8b5a3c;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+.content-paragraph {
+  text-align: justify;
+  margin-bottom: 1.2rem;
+  line-height: 1.9;
+  font-size: 0.95rem;
+  color: #5a4a42;
+}
+
+.closing-text {
+  text-align: center;
+  font-style: italic;
+  margin: 1.5rem 0 0.8rem;
+  font-size: 1.05rem;
+  color: #8b5a3c;
+}
+
+/* ============================================================================
+   SIGNATURE
+   ============================================================================ */
+
+.signature-section {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.signature {
+  font-size: 0.95rem;
+  margin: 0;
+  color: #5a4a42;
+}
+
+.signature-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #8b5a3c;
+  margin-top: 0.3rem;
+}
+
+/* ============================================================================
+   FOOTER CONTENT
+   ============================================================================ */
+
+.footer-divider {
+  width: 60px;
+  height: 1px;
+  background: #d4a574;
+  margin: 0 auto 1rem;
+}
+
+.footer-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  color: #8b5a3c;
+  font-style: italic;
+  margin-bottom: 0.8rem;
+  line-height: 1.6;
+}
+
+.footer-flowers {
+  font-size: 1.8rem;
+  letter-spacing: 0.5rem;
+}
+
+.footer-flower {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ============================================================================
+   ANIMATIONS
+   ============================================================================ */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* ============================================================================
+   PRINT STYLES
+   ============================================================================ */
+
+@media print {
+  body {
+    background-color: #fff;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sheet {
+    box-shadow: none;
+    margin: 0;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    page-break-after: always;
+  }
+
+  .sheet-header,
+  .sheet-footer {
+    page-break-inside: avoid;
+  }
+
+  .sheet-content {
+    page-break-inside: avoid;
+  }
+}

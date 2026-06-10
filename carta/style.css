@@ -1,0 +1,381 @@
+/* ============================================================================
+   RESET & BASE STYLES
+   ============================================================================ */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lora', serif;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #5a4a42;
+  scroll-behavior: smooth;
+  background: linear-gradient(135deg, #fdf9f5 0%, #efe5da 100%);
+}
+
+/* ============================================================================
+   PAGE SECTIONS
+   ============================================================================ */
+
+.letter-container {
+  display: contents;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 10% 20%, rgba(212, 165, 116, 0.03) 0%, transparent 50%),
+              radial-gradient(circle at 90% 80%, rgba(180, 140, 100, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.page.cover {
+  background: linear-gradient(135deg, #faf4ec 0%, #f5ede3 50%, #efe5da 100%);
+  justify-content: space-around;
+}
+
+.page.letter-page {
+  background: linear-gradient(135deg, #fdf9f5 0%, #f5ede3 100%);
+}
+
+.page.final {
+  background: linear-gradient(135deg, #f0e8de 0%, #f8f1e8 50%, #faf4ec 100%);
+}
+
+/* ============================================================================
+   PAGE DECORATIONS
+   ============================================================================ */
+
+.page-decoration {
+  position: relative;
+  z-index: 2;
+}
+
+.deco-flower {
+  font-size: 3rem;
+  display: inline-block;
+  animation: float 4s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+.page-decoration--top .deco-flower {
+  animation-delay: 0s;
+}
+
+.page-decoration--bottom .deco-flower {
+  animation-delay: 1s;
+}
+
+/* ============================================================================
+   TYPOGRAPHY
+   ============================================================================ */
+
+.cover-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 400;
+  color: #8b5a3c;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  z-index: 2;
+  position: relative;
+}
+
+.cover-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #d4a574;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+  z-index: 2;
+  position: relative;
+}
+
+.cover-text {
+  font-size: 1.2rem;
+  color: #8b5a3c;
+  font-style: italic;
+  opacity: 0.8;
+  z-index: 2;
+  position: relative;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #8b5a3c;
+  margin-bottom: 2.5rem;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 2;
+}
+
+.page-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d4a574, transparent);
+  margin: 1rem auto 0;
+}
+
+.salutation {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: #8b5a3c;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+/* ============================================================================
+   LIST STYLES
+   ============================================================================ */
+
+.timeline {
+  max-width: 700px;
+  text-align: left;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.timeline li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  margin-bottom: 1.8rem;
+  padding: 1.2rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  border-left: 3px solid #d4a574;
+  transition: all 0.3s ease;
+}
+
+.timeline li:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateX(8px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-icon {
+  font-size: 1.5rem;
+  min-width: 40px;
+  text-align: center;
+}
+
+.timeline li span:last-child {
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* ============================================================================
+   LETTER CONTENT
+   ============================================================================ */
+
+.letter {
+  max-width: 750px;
+  text-align: left;
+  line-height: 2;
+  position: relative;
+  z-index: 2;
+}
+
+.letter p {
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  color: #5a4a42;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.letter strong {
+  font-weight: 600;
+  color: #8b5a3c;
+}
+
+.closing-text {
+  font-style: italic;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.signature {
+  font-size: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(212, 165, 116, 0.3);
+}
+
+.signature strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* ============================================================================
+   FINAL PAGE
+   ============================================================================ */
+
+.final-content {
+  position: relative;
+  z-index: 2;
+}
+
+.final-quote {
+  font-size: 1.3rem;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.quote-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  color: #d4a574;
+  opacity: 0.4;
+  line-height: 0.8;
+  margin: 0 0.3rem;
+}
+
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 500;
+  color: #8b5a3c;
+  line-height: 1.8;
+  display: inline-block;
+}
+
+.heart-animation {
+  font-size: 4rem;
+  animation: heartBeat 1.5s ease-in-out infinite;
+  margin-top: 2rem;
+}
+
+/* ============================================================================
+   ANIMATIONS
+   ============================================================================ */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  75% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .page {
+    padding: 2rem 1.5rem;
+    min-height: auto;
+    padding-top: 15vh;
+    padding-bottom: 15vh;
+  }
+
+  .cover-title {
+    font-size: 2rem;
+  }
+
+  .cover-subtitle {
+    font-size: 1.8rem;
+  }
+
+  .cover-text {
+    font-size: 1rem;
+  }
+
+  .page-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .timeline li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .letter {
+    max-width: 100%;
+  }
+
+  .letter p {
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  .quote-text {
+    font-size: 1.5rem;
+  }
+
+  .heart-animation {
+    font-size: 3rem;
+  }
+}

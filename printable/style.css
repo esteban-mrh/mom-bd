@@ -28,13 +28,13 @@ body {
   height: 297mm;
   margin: auto;
   background-color: #fdf9f5;
-  padding: 30mm 25mm;
+  padding: 15mm 15mm;
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   position: relative;
   overflow: hidden;
+  page-break-after: avoid;
 }
 
 .sheet::before {
@@ -48,6 +48,7 @@ body {
     radial-gradient(circle at 10% 15%, rgba(212, 165, 116, 0.04) 0%, transparent 40%),
     radial-gradient(circle at 90% 85%, rgba(180, 140, 100, 0.04) 0%, transparent 40%);
   pointer-events: none;
+  z-index: 0;
 }
 
 /* ============================================================================
@@ -56,16 +57,17 @@ body {
 
 .sheet-header {
   text-align: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.8rem;
   position: relative;
   z-index: 1;
+  break-after: avoid;
 }
 
 .header-flowers {
   display: flex;
   justify-content: center;
-  gap: 1rem;
-  font-size: 2rem;
+  gap: 0.6rem;
+  font-size: 1.5rem;
 }
 
 .header-flower {
@@ -90,16 +92,19 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
+  break-inside: avoid;
   justify-content: center;
+  overflow: hidden;
 }
 
 .sheet-footer {
   text-align: center;
-  margin-top: 1.5rem;
+  margin-top: 0.6rem;
   position: relative;
   z-index: 1;
+  break-before: avoid;
   border-top: 1px solid rgba(212, 165, 116, 0.3);
-  padding-top: 1.5rem;
+  padding-top: 0.6rem;
 }
 
 /* ============================================================================
@@ -108,53 +113,59 @@ body {
 
 .sheet-title {
   font-family: 'Playfair Display', serif;
-  font-size: 2.8rem;
+  font-size: 2.2rem;
   font-weight: 400;
   text-align: center;
   color: #8b5a3c;
   letter-spacing: 2px;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0;
+  break-after: avoid;
 }
 
 .sheet-subtitle {
   font-family: 'Playfair Display', serif;
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 700;
   text-align: center;
   color: #d4a574;
   letter-spacing: 1px;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.8rem;
+  break-after: avoid;
 }
 
 .greeting-divider {
-  width: 80px;
-  height: 2px;
+  width: 60px;
+  height: 1.5px;
   background: linear-gradient(90deg, transparent, #d4a574, transparent);
-  margin: 1.5rem auto 1.5rem;
+  margin: 0.6rem auto 0.8rem;
+  break-after: avoid;
 }
 
 .opening {
   font-family: 'Playfair Display', serif;
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   color: #8b5a3c;
   font-weight: 600;
-  margin-bottom: 1.2rem;
+  margin-bottom: 0.7rem;
+  break-after: avoid;
   text-align: center;
 }
 
 .content-paragraph {
   text-align: justify;
-  margin-bottom: 1.2rem;
-  line-height: 1.9;
-  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+  line-height: 1.6;
+  break-inside: avoid;
+  font-size: 0.85rem;
   color: #5a4a42;
 }
 
 .closing-text {
   text-align: center;
   font-style: italic;
-  margin: 1.5rem 0 0.8rem;
-  font-size: 1.05rem;
+  margin: 0.8rem 0 0.5rem;
+  break-after: avoid;
+  font-size: 0.95rem;
   color: #8b5a3c;
 }
 
@@ -164,21 +175,22 @@ body {
 
 .signature-section {
   text-align: center;
-  margin-top: 1.5rem;
+  margin-top: 0.8rem;
+  break-inside: avoid;
 }
 
 .signature {
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   margin: 0;
   color: #5a4a42;
 }
 
 .signature-name {
   font-family: 'Playfair Display', serif;
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   font-weight: 600;
   color: #8b5a3c;
-  margin-top: 0.3rem;
+  margin-top: 0.1rem;
 }
 
 /* ============================================================================
@@ -186,24 +198,26 @@ body {
    ============================================================================ */
 
 .footer-divider {
-  width: 60px;
+  width: 50px;
   height: 1px;
   background: #d4a574;
-  margin: 0 auto 1rem;
+  margin: 0 auto 0.5rem;
+  break-after: avoid;
 }
 
 .footer-quote {
   font-family: 'Playfair Display', serif;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   color: #8b5a3c;
   font-style: italic;
-  margin-bottom: 0.8rem;
-  line-height: 1.6;
+  margin-bottom: 0.4rem;
+  line-height: 1.5;
+  break-after: avoid;
 }
 
 .footer-flowers {
-  font-size: 1.8rem;
-  letter-spacing: 0.5rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.3rem;
 }
 
 .footer-flower {
@@ -224,31 +238,73 @@ body {
 }
 
 /* ============================================================================
-   PRINT STYLES
+   PRINT STYLES - OPTIMIZED FOR A4
    ============================================================================ */
 
 @media print {
+  * {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  html,
   body {
-    background-color: #fff;
+    width: 210mm;
+    height: 297mm;
     margin: 0;
     padding: 0;
+    background-color: white;
+    color: #5a4a42;
   }
 
   .sheet {
-    box-shadow: none;
+    width: 210mm;
+    height: 297mm;
     margin: 0;
-    width: 100%;
-    height: auto;
-    min-height: 100vh;
-    page-break-after: always;
+    padding: 12mm 12mm;
+    box-shadow: none !important;
+    background-color: white !important;
+    page-break-after: avoid;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sheet::before {
+    display: none !important;
   }
 
   .sheet-header,
+  .sheet-content,
   .sheet-footer {
+    break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  .sheet-content {
+  .header-flower,
+  .footer-flower {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .sheet-title,
+  .sheet-subtitle,
+  .greeting-divider,
+  .opening,
+  .content-paragraph,
+  .closing-text,
+  .signature-section,
+  .signature,
+  .signature-name,
+  .footer-divider,
+  .footer-quote,
+  .footer-flowers {
+    break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
   }
 }
